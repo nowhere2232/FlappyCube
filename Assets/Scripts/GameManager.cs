@@ -1,10 +1,11 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
-    public Text scoreText;
+    public TMP_Text scoreText;
     private int score = 0;
 
     void Awake()
