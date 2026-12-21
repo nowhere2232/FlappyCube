@@ -13,6 +13,7 @@ public class Player : MonoBehaviour
     {
         _rigidbody = GetComponent<Rigidbody2D>();
         gameOverPanel.SetActive(false);
+        _rigidbody.constraints = RigidbodyConstraints2D.FreezeRotation;
     }
 
     void Update()
