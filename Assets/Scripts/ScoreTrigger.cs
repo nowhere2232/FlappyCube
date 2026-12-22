@@ -4,7 +4,7 @@ public class ScoreTrigger : MonoBehaviour
 {
     private bool scoreGiven = false;
 
-    void Collider(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other)
     {
         if (scoreGiven) return;
         if (other.CompareTag("Player"))
