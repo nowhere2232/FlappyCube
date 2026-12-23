@@ -18,20 +18,13 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        if (_isDead) return;
+
         bool jumpPressed = false;
 
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             jumpPressed = true;
-        }
-
-        if (_isDead)
-        {
-            if (jumpPressed)
-            {
-                UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
-            }
-            return;
         }
 
         if (jumpPressed)
@@ -45,6 +38,7 @@ public class Player : MonoBehaviour
         if (_isDead) return;
         _isDead = true;
         _rigidbody.linearVelocity = Vector2.zero;
+        Time.timeScale = 1f;
         gameOverPanel.SetActive(true);
     }
 }
